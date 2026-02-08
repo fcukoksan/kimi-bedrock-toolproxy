@@ -1,0 +1,25 @@
+[Unit]
+Description=Kimi Bedrock Tool Transform Proxy
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/dev/kimi-bedrock-toolproxy
+Environment=LISTEN_HOST=127.0.0.1
+Environment=LISTEN_PORT=4100
+Environment=UPSTREAM_BASE_URL=http://127.0.0.1:4000
+Environment=LOG_LEVEL=INFO
+Environment=LOG_FILE=%h/.local/state/kimi-tool-proxy/proxy.log
+Environment=LOG_PAYLOADS=0
+Environment=LOG_PAYLOAD_MAX_CHARS=6000
+Environment=LOG_UPSTREAM_ERROR_BODY=1
+Environment=FALLBACK_MODEL=claude-sonnet-4-5-20250929
+Environment=ENABLE_INVALID_MODEL_FALLBACK=1
+# Environment=UPSTREAM_AUTH_TOKEN=sk-...
+ExecStartPre=/usr/bin/mkdir -p %h/.local/state/kimi-tool-proxy
+ExecStart=/usr/bin/env bash %h/dev/kimi-bedrock-toolproxy/run.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
